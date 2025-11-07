@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aksharamukha Converter - Test & Examples</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 2rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 2rem;
+    }
+
+    h1 {
+      color: #667eea;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      font-size: 2.5rem;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    .converter-section {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    textarea {
+      min-height: 100px;
+      font-family: 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+      resize: vertical;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
+      flex: 1;
+      padding: 0.75rem 1.5rem;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.1s;
+    }
+
+    button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: #764ba2;
+    }
+
+    button.secondary:hover {
+      background: #5f3a82;
+    }
+
+    .output-box {
+      background: white;
+      border: 2px solid #667eea;
+      border-radius: 6px;
+      padding: 1.5rem;
+      font-size: 1.2rem;
+      font-family: 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+      min-height: 100px;
+      word-wrap: break-word;
+    }
+
+    .info-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: #667eea;
+      color: white;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      margin-left: 0.5rem;
+    }
+
+    .test-results {
+      margin-top: 2rem;
+    }
+
+    .test-case {
+      background: white;
+      border-left: 4px solid #667eea;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .test-case.pass {
+      border-left-color: #28a745;
+    }
+
+    .test-case.fail {
+      border-left-color: #dc3545;
+    }
+
+    .test-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .test-detail {
+      font-family: 'Courier New', monospace;
+      background: #f8f9fa;
+      padding: 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .example-card {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .example-card:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .example-title {
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 0.5rem;
+    }
+
+    .example-text {
+      font-family: 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+      color: #666;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #667eea;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .button-group {
+        flex-direction: column;
+      }
+
+      .examples-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+</head>
+<body>
+  <div class="container">
+    <h1>🕉️ Aksharamukha Converter</h1>
+    <p class="subtitle">Comprehensive Harvard-Kyoto ↔ Devanagari Conversion</p>
+
+    <!-- Interactive Converter -->
+    <div class="converter-section">
+      <h2>Interactive Converter</h2>
+      <div class="input-group">
+        <label for="input-text">Input Text:</label>
+        <textarea id="input-text" placeholder="Enter text in Harvard-Kyoto (e.g., namaste) or Devanagari (e.g., नमस्ते)"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label for="conversion-mode">Conversion Mode:</label>
+        <select id="conversion-mode">
+          <option value="auto">Auto-detect (Bidirectional)</option>
+          <option value="toDevanagari">Harvard-Kyoto → Devanagari</option>
+          <option value="toHK">Devanagari → Harvard-Kyoto</option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button onclick="performConversion()">🔄 Convert</button>
+        <button class="secondary" onclick="clearAll()">🗑️ Clear</button>
+      </div>
+
+      <div class="input-group">
+        <label>Output: <span class="info-badge" id="detected-script">Ready</span></label>
+        <div class="output-box" id="output"></div>
+      </div>
+    </div>
+
+    <!-- Quick Examples -->
+    <div class="converter-section">
+      <h2>Quick Examples (Click to Try)</h2>
+      <div class="examples-grid">
+        <div class="example-card" onclick="tryExample('namaste', 'toDevanagari')">
+          <div class="example-title">Basic Greeting</div>
+          <div class="example-text">namaste → नमस्ते</div>
+        </div>
+        <div class="example-card" onclick="tryExample('bhagavAn', 'toDevanagari')">
+          <div class="example-title">Long Vowels</div>
+          <div class="example-text">bhagavAn → भगवान्</div>
+        </div>
+        <div class="example-card" onclick="tryExample('prakRta', 'toDevanagari')">
+          <div class="example-title">Prakrit Word</div>
+          <div class="example-text">prakRta → प्रकृत</div>
+        </div>
+        <div class="example-card" onclick="tryExample('gachchhati', 'toDevanagari')">
+          <div class="example-title">Double Consonants</div>
+          <div class="example-text">gachchhati → गच्छति</div>
+        </div>
+        <div class="example-card" onclick="tryExample('saMyutta', 'toDevanagari')">
+          <div class="example-title">With Anusvara</div>
+          <div class="example-text">saMyutta → संयुत्त</div>
+        </div>
+        <div class="example-card" onclick="tryExample('जीवः', 'toHK')">
+          <div class="example-title">Reverse: Devanagari to HK</div>
+          <div class="example-text">जीवः → jIvaH</div>
+        </div>
+        <div class="example-card" onclick="tryExample('kaiM', 'toDevanagari')">
+          <div class="example-title">Diphthong ai</div>
+          <div class="example-text">kaiM → कैं</div>
+        </div>
+        <div class="example-card" onclick="tryExample('vauddha', 'toDevanagari')">
+          <div class="example-title">Diphthong au</div>
+          <div class="example-text">vauddha → वौद्ध</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Unit Tests -->
+    <div class="converter-section">
+      <h2>Unit Tests</h2>
+      <button onclick="runTests()">▶️ Run All Tests</button>
+      <div class="stats" id="test-stats" style="display: none;">
+        <div class="stat-item">
+          <div class="stat-value" id="total-tests">0</div>
+          <div class="stat-label">Total Tests</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="passed-tests" style="color: #28a745;">0</div>
+          <div class="stat-label">Passed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="failed-tests" style="color: #dc3545;">0</div>
+          <div class="stat-label">Failed</div>
+        </div>
+      </div>
+      <div class="test-results" id="test-results"></div>
+    </div>
+  </div>
+
+  <script src="aksharamukha-converter.js"></script>
+  <script>
+    // Interactive converter functions
+    function performConversion() {
+      const inputText = document.getElementById('input-text').value;
+      const mode = document.getElementById('conversion-mode').value;
+      const outputDiv = document.getElementById('output');
+      const badge = document.getElementById('detected-script');
+
+      if (!inputText.trim()) {
+        outputDiv.textContent = 'Please enter some text to convert.';
+        badge.textContent = 'No input';
+        badge.style.background = '#dc3545';
+        return;
+      }
+
+      let result;
+      let sourceScript;
+
+      if (mode === 'auto') {
+        const conversion = AksharamukhaConverter.convert(inputText, 'auto');
+        result = conversion.output;
+        sourceScript = conversion.sourceScript;
+        badge.textContent = `${sourceScript} → ${conversion.targetScript}`;
+        badge.style.background = '#28a745';
+      } else if (mode === 'toDevanagari') {
+        result = AksharamukhaConverter.toDevanagari(inputText);
+        badge.textContent = 'HK → Devanagari';
+        badge.style.background = '#667eea';
+      } else {
+        result = AksharamukhaConverter.toHarvardKyoto(inputText);
+        badge.textContent = 'Devanagari → HK';
+        badge.style.background = '#764ba2';
+      }
+
+      outputDiv.textContent = result;
+    }
+
+    function clearAll() {
+      document.getElementById('input-text').value = '';
+      document.getElementById('output').textContent = '';
+      document.getElementById('detected-script').textContent = 'Ready';
+      document.getElementById('detected-script').style.background = '#667eea';
+    }
+
+    function tryExample(text, mode) {
+      document.getElementById('input-text').value = text;
+      document.getElementById('conversion-mode').value = mode;
+      performConversion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Unit test framework
+    const tests = [
+      // Basic vowels
+      { input: 'a', expected: 'अ', mode: 'toDevanagari', description: 'Basic vowel: a' },
+      { input: 'A', expected: 'आ', mode: 'toDevanagari', description: 'Long vowel: A' },
+      { input: 'i', expected: 'इ', mode: 'toDevanagari', description: 'Basic vowel: i' },
+      { input: 'I', expected: 'ई', mode: 'toDevanagari', description: 'Long vowel: I' },
+      { input: 'u', expected: 'उ', mode: 'toDevanagari', description: 'Basic vowel: u' },
+      { input: 'U', expected: 'ऊ', mode: 'toDevanagari', description: 'Long vowel: U' },
+      { input: 'e', expected: 'ए', mode: 'toDevanagari', description: 'Vowel: e' },
+      { input: 'o', expected: 'ओ', mode: 'toDevanagari', description: 'Vowel: o' },
+
+      // Diphthongs
+      { input: 'ai', expected: 'ऐ', mode: 'toDevanagari', description: 'Diphthong: ai' },
+      { input: 'au', expected: 'औ', mode: 'toDevanagari', description: 'Diphthong: au' },
+
+      // Basic consonants
+      { input: 'ka', expected: 'क', mode: 'toDevanagari', description: 'Consonant with inherent a: ka' },
+      { input: 'kha', expected: 'ख', mode: 'toDevanagari', description: 'Aspirated consonant: kha' },
+      { input: 'ga', expected: 'ग', mode: 'toDevanagari', description: 'Consonant: ga' },
+      { input: 'gha', expected: 'घ', mode: 'toDevanagari', description: 'Aspirated consonant: gha' },
+
+      // Consonants with vowels
+      { input: 'ki', expected: 'कि', mode: 'toDevanagari', description: 'Consonant + vowel: ki' },
+      { input: 'kI', expected: 'की', mode: 'toDevanagari', description: 'Consonant + long vowel: kI' },
+      { input: 'ku', expected: 'कु', mode: 'toDevanagari', description: 'Consonant + vowel: ku' },
+      { input: 'kU', expected: 'कू', mode: 'toDevanagari', description: 'Consonant + long vowel: kU' },
+      { input: 'ke', expected: 'के', mode: 'toDevanagari', description: 'Consonant + vowel: ke' },
+      { input: 'ko', expected: 'को', mode: 'toDevanagari', description: 'Consonant + vowel: ko' },
+
+      // Conjuncts
+      { input: 'kka', expected: 'क्क', mode: 'toDevanagari', description: 'Double consonant: kka' },
+      { input: 'tta', expected: 'त्त', mode: 'toDevanagari', description: 'Double consonant: tta' },
+
+      // Special characters
+      { input: 'kaM', expected: 'कं', mode: 'toDevanagari', description: 'Anusvara: kaM' },
+      { input: 'kaH', expected: 'कः', mode: 'toDevanagari', description: 'Visarga: kaH' },
+
+      // Complete words
+      { input: 'namaste', expected: 'नमस्ते', mode: 'toDevanagari', description: 'Word: namaste' },
+      { input: 'prakRta', expected: 'प्रकृत', mode: 'toDevanagari', description: 'Word: prakRta' },
+      { input: 'bhagavAn', expected: 'भगवान्', mode: 'toDevanagari', description: 'Word: bhagavAn' },
+      { input: 'saMyutta', expected: 'संयुत्त', mode: 'toDevanagari', description: 'Word: saMyutta' },
+
+      // Reverse: Devanagari to HK
+      { input: 'क', expected: 'ka', mode: 'toHK', description: 'Reverse: क → ka' },
+      { input: 'कि', expected: 'ki', mode: 'toHK', description: 'Reverse: कि → ki' },
+      { input: 'की', expected: 'kI', mode: 'toHK', description: 'Reverse: की → kI' },
+      { input: 'कं', expected: 'kaM', mode: 'toHK', description: 'Reverse: कं → kaM' },
+      { input: 'नमस्ते', expected: 'namaste', mode: 'toHK', description: 'Reverse: नमस्ते → namaste' },
+      { input: 'भगवान्', expected: 'bhagavAn', mode: 'toHK', description: 'Reverse: भगवान् → bhagavAn' },
+
+      // Prakrit-specific examples
+      { input: 'gachchhati', expected: 'गच्छति', mode: 'toDevanagari', description: 'Prakrit: gachchhati' },
+      { input: 'labbhae', expected: 'लब्भए', mode: 'toDevanagari', description: 'Prakrit: labbhae' },
+      { input: 'dhammapada', expected: 'धम्मपद', mode: 'toDevanagari', description: 'Prakrit: dhammapada' },
+    ];
+
+    function runTests() {
+      const resultsDiv = document.getElementById('test-results');
+      const statsDiv = document.getElementById('test-stats');
+      resultsDiv.innerHTML = '';
+
+      let passed = 0;
+      let failed = 0;
+
+      tests.forEach((test, index) => {
+        let result;
+        if (test.mode === 'toDevanagari') {
+          result = AksharamukhaConverter.toDevanagari(test.input);
+        } else {
+          result = AksharamukhaConverter.toHarvardKyoto(test.input);
+        }
+
+        const isPassed = result === test.expected;
+        if (isPassed) passed++;
+        else failed++;
+
+        const testDiv = document.createElement('div');
+        testDiv.className = `test-case ${isPassed ? 'pass' : 'fail'}`;
+        testDiv.innerHTML = `
+          <div class="test-title">
+            ${isPassed ? '✅' : '❌'} Test ${index + 1}: ${test.description}
+          </div>
+          <div class="test-detail">
+            <strong>Input:</strong> ${test.input}<br>
+            <strong>Expected:</strong> ${test.expected}<br>
+            <strong>Got:</strong> ${result}<br>
+            <strong>Status:</strong> ${isPassed ? 'PASS' : 'FAIL'}
+          </div>
+        `;
+        resultsDiv.appendChild(testDiv);
+      });
+
+      // Update stats
+      statsDiv.style.display = 'flex';
+      document.getElementById('total-tests').textContent = tests.length;
+      document.getElementById('passed-tests').textContent = passed;
+      document.getElementById('failed-tests').textContent = failed;
+    }
+
+    // Run tests on load
+    window.addEventListener('load', () => {
+      console.log('AksharamukhaConverter loaded successfully!');
+      console.log('Available methods:', Object.keys(AksharamukhaConverter));
+    });
+  </script>
+</body>
+</html>
