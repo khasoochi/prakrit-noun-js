@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prakrit Noun Form Generator</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Playfair+Display:wght@400;700&family=Lora:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --primary: #8b5a2b;
+      --primary-dark: #704626;
+      --secondary: #d4a76a;
+      --accent: #b07d62;
+      --light: #f9f3e9;
+      --dark: #3a3327;
+      --paper: #f4efe4;
+      --border-radius: 8px;
+      --shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      --transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--paper);
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='rgba(135, 90, 43, 0.05)' fill-rule='evenodd'/%3E%3C/svg%3E");
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 0;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 0;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: var(--light);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='rgba(255,255,255,0.1)' fill-rule='evenodd'/%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    header h3 {
+      position: relative;
+      z-index: 1;
+      margin-top: 0.5rem;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+    }
+
+    header h3 a {
+      color: var(--light);
+      text-decoration: none;
+      transition: var(--transition);
+      border-bottom: 1px dotted rgba(255, 255, 255, 0.5);
+    }
+
+    header h3 a:hover {
+      border-bottom: 1px solid var(--light);
+      text-shadow: 0 0 3px rgba(255, 255, 255, 0.3);
+    }
+
+    .form-card {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      transform: translateY(0);
+      transition: var(--transition);
+      border: 1px solid rgba(139, 90, 43, 0.1);
+    }
+
+    .form-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(139, 90, 43, 0.15);
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      transition: var(--transition);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e5e7eb;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      font-family: 'Lora', Georgia, serif;
+      transition: var(--transition);
+      outline: none;
+      background-color: white;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.2);
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .custom-select {
+      position: relative;
+      width: 100%;
+    }
+
+    .custom-select select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      padding-right: 2.5rem;
+    }
+
+    .custom-select::after {
+      content: '\f107';
+      font-family: 'Font Awesome 5 Free';
+      font-weight: 900;
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .custom-select:hover::after {
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .tabs-container {
+      position: relative;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 0.5rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      max-width: 400px;
+      width: 100%;
+      margin: 0 auto;
+      border: 1px solid rgba(139, 90, 43, 0.1);
+    }
+
+    .tab-button {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--dark);
+      border-radius: calc(var(--border-radius) - 4px);
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    .tab-button.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .tab-button:hover:not(.active) {
+      background-color: rgba(139, 90, 43, 0.1);
+    }
+
+    .tables-wrapper {
+      position: relative;
+      min-height: 300px;
+      margin-bottom: 2rem;
+    }
+
+    .table-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: translateX(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      pointer-events: none;
+      background: white;
+      border: 1px solid rgba(139, 90, 43, 0.1);
+    }
+
+    .table-container.active {
+      opacity: 1;
+      transform: translateX(0);
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    .table-container.prev {
+      transform: translateX(-20px);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(139, 90, 43, 0.1);
+      font-family: 'Noto Sans Devanagari', 'Lora', Georgia, serif;
+    }
+
+    th {
+      background: var(--light);
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .devanagari-text {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 1.1rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: rgba(139, 90, 43, 0.03);
+    }
+
+    .tools {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tools button {
+      width: auto;
+      background: var(--dark);
+      transition: var(--transition);
+    }
+
+    .tools button:hover {
+      background: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--primary-dark);
+      font-size: 0.875rem;
+      border-top: 1px solid rgba(139, 90, 43, 0.1);
+      margin-top: 2rem;
+    }
+
+    .loader {
+      display: none;
+      width: 24px;
+      height: 24px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--dark);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      z-index: 100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .error-message {
+      background-color: #fee;
+      border: 1px solid #fcc;
+      color: #c33;
+      padding: 1rem;
+      border-radius: var(--border-radius);
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .tools {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .tools button {
+        width: 100%;
+      }
+
+      th, td {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .custom-select select {
+        font-size: 16px;
+      }
+
+      input {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Prakrit Noun Form Generator</h1>
+      <h3>Created by <a href="https://svyoma.github.io/about">svyoma</a></h3>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="form-card">
+      <form id="form">
+        <div class="form-group">
+          <label for="word">Enter Prakrit word (Devanagari or HK):</label>
+          <input type="text" id="word" name="word" required autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Select Gender:</label>
+          <div class="custom-select">
+            <select id="gender" name="gender">
+              <option value="masculine">Masculine</option>
+              <option value="feminine">Feminine</option>
+              <option value="neuter">Neuter</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn">
+          <span>Generate Forms</span>
+          <div class="loader" id="loader"></div>
+        </button>
+      </form>
+      <div class="error-message" id="error-message"></div>
+    </div>
+
+    <div id="result-section" style="display: none;">
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab-button active" data-tab="dev">Devanagari</button>
+          <button class="tab-button" data-tab="hk">Harvard-Kyoto</button>
+        </div>
+      </div>
+
+      <div class="tools">
+        <button onclick="copyToClipboard()">
+          <i class="fas fa-copy"></i> Copy to Clipboard
+        </button>
+        <button onclick="exportCSV()">
+          <i class="fas fa-download"></i> Export as CSV
+        </button>
+      </div>
+
+      <div class="tables-wrapper" id="tables">
+        <div class="table-container active" id="table-dev"></div>
+        <div class="table-container" id="table-hk"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>Copyright © 2025 <a href="https://svyoma.github.io/about">Vyom A. Shah.</a> All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // HK to Devanagari character map
+    const hkToDevaMap = {
+      // Independent vowels
+      'a': 'अ', 'A': 'आ',
+      'i': 'इ', 'I': 'ई',
+      'u': 'उ', 'U': 'ऊ',
+      'R': 'ऋ', 'RR': 'ॠ',
+      'lR': 'ऌ', 'lRR': 'ॡ',
+      'e': 'ए', 'ai': 'ऐ',
+      'o': 'ओ', 'au': 'औ',
+
+      // Dependent vowel signs (matras)
+      'aa': 'ा', 'A-matra': 'ा',
+      'i-matra': 'ि', 'I-matra': 'ी',
+      'u-matra': 'ु', 'U-matra': 'ू',
+      'R-matra': 'ृ', 'RR-matra': 'ॄ',
+      'lR-matra': 'ॢ', 'lRR-matra': 'ॣ',
+      'e-matra': 'े', 'ai-matra': 'ै',
+      'o-matra': 'ो', 'au-matra': 'ौ',
+
+      // Consonants
+      'k': 'क', 'kh': 'ख', 'g': 'ग', 'gh': 'घ', 'G': 'ङ',
+      'c': 'च', 'ch': 'छ', 'j': 'ज', 'jh': 'झ', 'J': 'ञ',
+      'T': 'ट', 'Th': 'ठ', 'D': 'ड', 'Dh': 'ढ', 'N': 'ण',
+      't': 'त', 'th': 'थ', 'd': 'द', 'dh': 'ध', 'n': 'न',
+      'p': 'प', 'ph': 'फ', 'b': 'ब', 'bh': 'भ', 'm': 'म',
+      'y': 'य', 'r': 'र', 'l': 'ल', 'v': 'व',
+      'z': 'श', 'S': 'ष', 's': 'स', 'h': 'ह',
+
+      // Special characters
+      'M': 'ं',    // anusvara
+      'H': 'ः',    // visarga
+      '~': 'ँ',    // candrabindu
+      "'": 'ऽ',    // avagraha
+      '.': '।',    // danda
+      '..': '॥',   // double danda
+      '_': '',     // ignore underscore
+
+      // Virama (halant)
+      'virama': '्'
+    };
+
+    // Create reverse map for Devanagari to HK
+    const devaToHkMap = {};
+    for (const [hk, deva] of Object.entries(hkToDevaMap)) {
+      if (deva && !['aa', 'A-matra', 'i-matra', 'I-matra', 'u-matra', 'U-matra',
+                     'R-matra', 'RR-matra', 'lR-matra', 'lRR-matra',
+                     'e-matra', 'ai-matra', 'o-matra', 'au-matra', 'virama'].includes(hk)) {
+        devaToHkMap[deva] = hk;
+      }
+    }
+
+    // Helper function to detect if text is Devanagari
+    function detectScript(text) {
+      for (let char of text) {
+        if (char >= '\u0900' && char <= '\u097F') {
+          return 'Devanagari';
+        }
+      }
+      return 'HK';
+    }
+
+    // Convert Devanagari to HK
+    function devanagariToHK(text) {
+      let result = '';
+      let i = 0;
+
+      while (i < text.length) {
+        let found = false;
+
+        // Try to match longer sequences first
+        for (let len = 3; len >= 1; len--) {
+          const substr = text.substr(i, len);
+          if (devaToHkMap[substr]) {
+            result += devaToHkMap[substr];
+            i += len;
+            found = true;
+            break;
+          }
+        }
+
+        if (!found) {
+          // Handle virama
+          if (text[i] === '्') {
+            // Don't add 'a' after consonant
+          } else if (text[i] === 'ा') {
+            result += 'A';
+          } else if (text[i] === 'ि') {
+            result += 'i';
+          } else if (text[i] === 'ी') {
+            result += 'I';
+          } else if (text[i] === 'ु') {
+            result += 'u';
+          } else if (text[i] === 'ू') {
+            result += 'U';
+          } else if (text[i] === 'ृ') {
+            result += 'R';
+          } else if (text[i] === 'ॄ') {
+            result += 'RR';
+          } else if (text[i] === 'ॢ') {
+            result += 'lR';
+          } else if (text[i] === 'ॣ') {
+            result += 'lRR';
+          } else if (text[i] === 'े') {
+            result += 'e';
+          } else if (text[i] === 'ै') {
+            result += 'ai';
+          } else if (text[i] === 'ो') {
+            result += 'o';
+          } else if (text[i] === 'ौ') {
+            result += 'au';
+          } else if (text[i] === 'ं') {
+            result += 'M';
+          } else if (text[i] === 'ँ') {
+            result += '~';
+          } else {
+            result += text[i];
+          }
+          i++;
+        }
+      }
+
+      return result;
+    }
+
+    // Convert HK to Devanagari
+    function hkToDevanagari(text) {
+      let result = '';
+      let i = 0;
+
+      const vowels = 'aAiIuUeEoO';
+      const consonants = ['kh', 'gh', 'ch', 'jh', 'Th', 'Dh', 'th', 'dh', 'ph', 'bh',
+                         'k', 'g', 'G', 'c', 'j', 'J', 'T', 'D', 'N', 't', 'd', 'n',
+                         'p', 'b', 'm', 'y', 'r', 'l', 'v', 'z', 'S', 's', 'h'];
+
+      while (i < text.length) {
+        let found = false;
+
+        // Try to match longer sequences first (e.g., 'kh', 'ch', 'ai', 'au')
+        for (let len = 3; len >= 1; len--) {
+          const substr = text.substr(i, len);
+
+          // Check for consonant
+          if (consonants.includes(substr)) {
+            result += hkToDevaMap[substr];
+            i += len;
+
+            // Check if next character is a vowel
+            if (i < text.length) {
+              const nextChar = text[i];
+              if (nextChar === 'a' && (i + 1 >= text.length || !vowels.includes(text[i + 1]))) {
+                // Inherent 'a', do nothing
+                i++;
+              } else if (nextChar === 'A') {
+                result += 'ा';
+                i++;
+              } else if (nextChar === 'i') {
+                result += 'ि';
+                i++;
+              } else if (nextChar === 'I') {
+                result += 'ी';
+                i++;
+              } else if (nextChar === 'u') {
+                result += 'ु';
+                i++;
+              } else if (nextChar === 'U') {
+                result += 'ू';
+                i++;
+              } else if (nextChar === 'e') {
+                result += 'े';
+                i++;
+              } else if (text.substr(i, 2) === 'ai') {
+                result += 'ै';
+                i += 2;
+              } else if (nextChar === 'o') {
+                result += 'ो';
+                i++;
+              } else if (text.substr(i, 2) === 'au') {
+                result += 'ौ';
+                i += 2;
+              } else if (nextChar === 'M') {
+                result += 'ं';
+                i++;
+              } else if (nextChar === '~') {
+                result += 'ँ';
+                i++;
+              } else if (consonants.some(c => text.substr(i).startsWith(c))) {
+                // Next is a consonant, add virama
+                result += '्';
+              }
+            }
+            found = true;
+            break;
+          }
+
+          // Check for independent vowel or special character
+          if (hkToDevaMap[substr] && !consonants.includes(substr)) {
+            result += hkToDevaMap[substr];
+            i += len;
+            found = true;
+            break;
+          }
+        }
+
+        if (!found) {
+          result += text[i];
+          i++;
+        }
+      }
+
+      return result;
+    }
+
+    // Transliterate to HK
+    function transliterateToHK(text) {
+      return detectScript(text) === 'Devanagari' ? devanagariToHK(text) : text;
+    }
+
+    // Validate Prakrit characters
+    function validatePrakritCharacters(text) {
+      const hkText = transliterateToHK(text);
+
+      // Single characters not found in Prakrit
+      const forbiddenSingles = ['R', 'RR', 'lR', 'lRR', 'H', 'S'];
+      for (const char of forbiddenSingles) {
+        if (hkText.includes(char)) {
+          return { valid: false, error: `The character '${char}' is not found in Prakrit.` };
+        }
+      }
+
+      // Check for visarga
+      if (hkText.includes('H')) {
+        return { valid: false, error: 'The visarga (ः/H) is not found in Prakrit.' };
+      }
+
+      // Define allowed conjuncts
+      const allowedConjuncts = [
+        'kk', 'kkh', 'gg', 'ggh', 'cc', 'cch', 'jj', 'jjh',
+        'TT', 'TTh', 'DD', 'DDh', 'NN', 'tt', 'tth', 'dd', 'ddh',
+        'nn', 'pp', 'pph', 'bb', 'bbh', 'mm', 'yy', 'rr', 'll',
+        'vv', 'ss', 'zz', 'dr', 'mh', 'nh', 'lh'
+      ];
+
+      // Special consonants
+      const specialConsonants = ['G', 'J', 'N', 'n', 'm'];
+
+      // Find potential conjuncts
+      const potentialConjuncts = hkText.match(/[kgcjTDNtdnpbmyrlvszh]{2,}/g) || [];
+
+      for (const conjunct of potentialConjuncts) {
+        if (allowedConjuncts.includes(conjunct)) {
+          continue;
+        }
+
+        // Check if it starts or ends with special consonant
+        let valid = false;
+        for (const special of specialConsonants) {
+          if (conjunct.startsWith(special) || conjunct.endsWith(special)) {
+            valid = true;
+            break;
+          }
+        }
+
+        if (!valid) {
+          return { valid: false, error: `The conjunct '${conjunct}' is not allowed in Prakrit.` };
+        }
+      }
+
+      return { valid: true, error: '' };
+    }
+
+    // Helper functions for noun generation
+    function removeLastVowel(word) {
+      for (let i = word.length - 1; i >= 0; i--) {
+        if ('aeiou'.includes(word[i])) {
+          return word.slice(0, i) + word.slice(i + 1);
+        }
+      }
+      return word;
+    }
+
+    function replaceVowel(word, replacement, ending, isA) {
+      if (isA && ending === 'a') {
+        const lastIndex = word.lastIndexOf('a');
+        return word.slice(0, lastIndex) + replacement;
+      } else if ('iu'.includes(ending)) {
+        const newVowel = replacement || (ending === 'i' ? 'I' : 'U');
+        const lastIndex = word.lastIndexOf(ending);
+        return word.slice(0, lastIndex) + newVowel;
+      }
+      return word;
+    }
+
+    function replaceLastVowel(word, to) {
+      const chars = word.split('');
+      for (let i = chars.length - 1; i >= 0; i--) {
+        if ('aiuAIU'.includes(chars[i])) {
+          chars[i] = to;
+          break;
+        }
+      }
+      return chars.join('');
+    }
+
+    function buildForms(suffixes) {
+      return suffixes.map(([suffix, base]) => base + suffix);
+    }
+
+    // Generate noun forms
+    function generateNounForms(word, gender) {
+      const ending = word[word.length - 1] || '';
+      let data = [];
+      let skipCases = new Set();
+
+      // Neuter gender
+      if (gender === 'neuter') {
+        const noVowel = removeLastVowel(word);
+        const aToA = replaceVowel(word, 'A', ending, true);
+        const iUtoIU = replaceVowel(word, '', ending, false);
+
+        const combinePlural = (base) => [`${base}iM`, `${base}i~`, `${base}Ni`];
+
+        const sgM = `${word}M`;
+        let pluralBase;
+        if (ending === 'a') {
+          pluralBase = aToA;
+        } else if (ending === 'i' || ending === 'u') {
+          pluralBase = iUtoIU;
+        } else {
+          pluralBase = word;
+        }
+
+        data.push({
+          case: 'First Case',
+          hk: { sg: [sgM], pl: combinePlural(pluralBase) }
+        });
+
+        data.push({
+          case: 'Second Case',
+          hk: { sg: [sgM], pl: combinePlural(pluralBase) }
+        });
+
+        gender = 'masculine';
+        skipCases = new Set(['First Case', 'Second Case']);
+      }
+
+      // Feminine gender
+      if (gender === 'feminine') {
+        let baseLong = '', baseShort = '', extraA = false;
+
+        if (ending === 'a') {
+          baseLong = replaceLastVowel(word, 'A');
+          baseShort = replaceLastVowel(word, 'a');
+        } else if (ending === 'A') {
+          baseLong = word;
+          baseShort = replaceLastVowel(word, 'a');
+        } else if (ending === 'i') {
+          baseLong = replaceLastVowel(word, 'I');
+          baseShort = replaceLastVowel(word, 'i');
+        } else if (ending === 'I') {
+          baseLong = word;
+          baseShort = replaceLastVowel(word, 'i');
+          extraA = true;
+        } else if (ending === 'u') {
+          baseLong = replaceLastVowel(word, 'U');
+          baseShort = replaceLastVowel(word, 'u');
+        } else if (ending === 'U') {
+          baseLong = word;
+          baseShort = replaceLastVowel(word, 'u');
+        } else {
+          baseLong = baseShort = word;
+        }
+
+        const forms = [
+          ["First Case",
+           ending === 'A' ? [baseLong] :
+           ['i','I','u','U'].includes(ending) ? [baseLong].concat(extraA ? [word + 'A'] : []) :
+           [baseLong, baseLong + 'u', baseLong + 'o'],
+           ending === 'A' ? [baseLong, baseLong + 'u', baseLong + 'o'] :
+           ['i','I','u','U'].includes(ending) ? [baseLong].concat(extraA ? [word + 'A'] : []).concat([baseLong + 'u', baseLong + 'o']) :
+           [baseLong, baseLong + 'u', baseLong + 'o']],
+
+          ["Second Case",
+           [baseShort + 'M'],
+           ending === 'A' ? [baseLong, baseLong + 'u', baseLong + 'o'] :
+           ['i','I','u','U'].includes(ending) ? [baseLong].concat(extraA ? [word + 'A'] : []).concat([baseLong + 'u', baseLong + 'o']) :
+           [baseLong, baseLong + 'u', baseLong + 'o']],
+
+          ["Third Case",
+           ending === 'A' ? [baseLong + 'a', baseLong + 'i', baseLong + 'e'] :
+           [baseLong + 'a', baseLong + 'A', baseLong + 'i', baseLong + 'e'],
+           [baseLong + 'hi', baseLong + 'hiM', baseLong + 'hi~']],
+
+          ["Fourth Case",
+           ending === 'A' ? [baseLong + 'a', baseLong + 'i', baseLong + 'e'] :
+           [baseLong + 'a', baseLong + 'A', baseLong + 'i', baseLong + 'e'],
+           [baseLong + 'Na', baseLong + 'NaM']],
+
+          ["Fifth Case",
+           [baseShort + 'tto'].concat(ending === 'A' ?
+             ['a', 'i', 'e', 'o', 'u', 'hinto'].map(s => baseLong + s) :
+             ['a', 'A', 'i', 'e', 'o', 'u', 'hinto'].map(s => baseLong + s)),
+           [baseShort + 'tto', baseLong + 'o', baseLong + 'u', baseLong + 'hinto', baseLong + 'sunto']],
+
+          ["Sixth Case",
+           ending === 'A' ? [baseLong + 'a', baseLong + 'i', baseLong + 'e'] :
+           [baseLong + 'a', baseLong + 'A', baseLong + 'i', baseLong + 'e'],
+           [baseLong + 'Na', baseLong + 'NaM']],
+
+          ["Seventh Case",
+           ending === 'A' ? [baseLong + 'a', baseLong + 'i', baseLong + 'e'] :
+           [baseLong + 'a', baseLong + 'A', baseLong + 'i', baseLong + 'e'],
+           [baseLong + 'su', baseLong + 'suM']],
+        ];
+
+        for (const [name, sg, pl] of forms) {
+          data.push({
+            case: name,
+            hk: { sg: sg, pl: pl }
+          });
+        }
+      } else {
+        // Masculine gender
+        const noVowel = removeLastVowel(word);
+        const aToA = replaceVowel(word, 'A', ending, true);
+        const aToE = replaceVowel(word, 'e', ending, true);
+        const iUtoIU = replaceVowel(word, '', ending, false);
+
+        const cases = [
+          ["First Case",
+           ending === 'a' ? [['o', noVowel]] :
+           ['i','u'].includes(ending) ? [['', iUtoIU]] : [],
+           ending === 'a' ? [['', aToA]] :
+           ending === 'i' ? [['a_u', noVowel], ['ao', noVowel], ['', iUtoIU], ['No', word]] :
+           ending === 'u' ? [['au', noVowel], ['ao', noVowel], ['', iUtoIU], ['No', word], ['avo', noVowel]] :
+           []],
+
+          ["Second Case",
+           [['M', word]],
+           ending === 'a' ? [['', aToA], ['', aToE]] :
+           ['i','u'].includes(ending) ? [['', iUtoIU], ['No', word]] :
+           []],
+
+          ["Third Case",
+           ending === 'a' ? [['Na', aToE], ['NaM', aToE]] :
+           ['i','u'].includes(ending) ? [['NA', word]] :
+           [],
+           ending === 'a' ? [['hi', aToE], ['hiM', aToE], ['hi~', aToE]] :
+           ['i','u'].includes(ending) ? [['hi', iUtoIU], ['hiM', iUtoIU], ['hi~', iUtoIU]] :
+           []],
+
+          ["Fourth Case",
+           ending === 'a' ? [['ssa', word]] :
+           ['i','u'].includes(ending) ? [['ssa', word], ['No', word]] :
+           [],
+           ending === 'a' ? [['Na', aToA], ['NaM', aToA]] :
+           ['i','u'].includes(ending) ? [['Na', iUtoIU], ['NaM', iUtoIU]] :
+           []],
+
+          ["Fifth Case",
+           ending === 'a' ? [['tto', word], ['o', aToA], ['u', aToA], ['hi', aToA], ['hinto', aToA]] :
+           ['i','u'].includes(ending) ? [['tto', word], ['o', iUtoIU], ['u', iUtoIU], ['hinto', iUtoIU], ['No', word]] :
+           [],
+           ending === 'a' ? [['tto', word], ['o', aToA], ['u', aToA], ['hi', aToA], ['hi', aToE], ['hinto', aToA], ['hinto', aToE], ['sunto', aToA], ['sunto', aToE]] :
+           ['i','u'].includes(ending) ? [['tto', word], ['o', iUtoIU], ['u', iUtoIU], ['hinto', iUtoIU], ['sunto', iUtoIU]] :
+           []],
+
+          ["Sixth Case",
+           ending === 'a' ? [['ssa', word]] :
+           ['i','u'].includes(ending) ? [['ssa', word], ['No', word]] :
+           [],
+           ending === 'a' ? [['Na', aToA], ['NaM', aToA]] :
+           ['i','u'].includes(ending) ? [['Na', iUtoIU], ['NaM', iUtoIU]] :
+           []],
+
+          ["Seventh Case",
+           ending === 'a' ? [['e', noVowel], ['mmi', word]] :
+           ['i','u'].includes(ending) ? [['mmi', word]] :
+           [],
+           ending === 'a' ? [['su', aToE], ['suM', aToE]] :
+           ['i','u'].includes(ending) ? [['su', iUtoIU], ['suM', iUtoIU]] :
+           []],
+        ];
+
+        for (const [name, singularSuffixes, pluralSuffixes] of cases) {
+          if (skipCases.has(name)) continue;
+          const hkSg = buildForms(singularSuffixes);
+          const hkPl = buildForms(pluralSuffixes);
+          data.push({
+            case: name,
+            hk: { sg: hkSg, pl: hkPl }
+          });
+        }
+      }
+
+      // Add Devanagari transliteration
+      for (const row of data) {
+        row.devanagari = {
+          sg: row.hk.sg.map(f => hkToDevanagari(f)),
+          pl: row.hk.pl.map(f => hkToDevanagari(f))
+        };
+      }
+
+      return data;
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.addEventListener('click', () => {
+        const currentActiveTab = document.querySelector('.tab-button.active');
+        const currentActiveContainer = document.querySelector('.table-container.active');
+
+        if (currentActiveTab === button) return;
+
+        currentActiveTab.classList.remove('active');
+        button.classList.add('active');
+
+        const newActiveContainer = document.getElementById(`table-${button.dataset.tab}`);
+
+        currentActiveContainer.classList.add('prev');
+        currentActiveContainer.classList.remove('active');
+
+        setTimeout(() => {
+          currentActiveContainer.classList.remove('prev');
+          newActiveContainer.classList.add('active');
+        }, 50);
+      });
+    });
+
+    let latestData = [];
+    const form = document.getElementById('form');
+    const loader = document.getElementById('loader');
+    const submitBtn = document.getElementById('submit-btn');
+    const resultSection = document.getElementById('result-section');
+    const errorMessage = document.getElementById('error-message');
+
+    // Toast notification
+    function showToast(message, duration = 3000) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, duration);
+    }
+
+    // Form submission
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Hide previous error
+      errorMessage.classList.remove('show');
+
+      // Show loading state
+      const btnText = submitBtn.querySelector('span');
+      btnText.textContent = 'Generating...';
+      loader.style.display = 'block';
+
+      try {
+        const wordInput = document.getElementById('word').value.trim();
+        const gender = document.getElementById('gender').value;
+
+        if (!wordInput) {
+          throw new Error('Empty input');
+        }
+
+        // Validate Prakrit characters
+        const validation = validatePrakritCharacters(wordInput);
+        if (!validation.valid) {
+          throw new Error(validation.error);
+        }
+
+        // Convert to HK
+        const word = transliterateToHK(wordInput);
+
+        // Generate forms
+        latestData = generateNounForms(word, gender);
+
+        // Render tables
+        const renderTable = (key) => {
+          let html = `
+            <table>
+              <thead>
+                <tr>
+                  <th>Case</th>
+                  <th>Singular</th>
+                  <th>Plural</th>
+                </tr>
+              </thead>
+              <tbody>`;
+
+          for (const row of latestData) {
+            html += `
+              <tr>
+                <td>${row.case}</td>
+                <td class="devanagari-text">${row[key].sg.join('<br>')}</td>
+                <td class="devanagari-text">${row[key].pl.join('<br>')}</td>
+              </tr>`;
+          }
+
+          html += `
+              </tbody>
+            </table>`;
+          return html;
+        };
+
+        document.getElementById('table-dev').innerHTML = renderTable('devanagari');
+        document.getElementById('table-hk').innerHTML = renderTable('hk');
+
+        // Show result section
+        resultSection.style.display = 'block';
+
+        // Scroll to results
+        setTimeout(() => {
+          document.querySelector('.tabs-container').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }, 300);
+
+      } catch (error) {
+        console.error('Error:', error);
+        errorMessage.textContent = error.message || 'Failed to generate forms. Please enter valid Prakrit word.';
+        errorMessage.classList.add('show');
+      } finally {
+        // Reset button state
+        const btnText = submitBtn.querySelector('span');
+        btnText.textContent = 'Generate Forms';
+        loader.style.display = 'none';
+      }
+    });
+
+    function copyToClipboard() {
+      if (latestData.length === 0) return;
+
+      const activeTab = document.querySelector('.tab-button.active').dataset.tab;
+      const format = activeTab === 'dev' ? 'devanagari' : 'hk';
+
+      let output = '';
+      for (const row of latestData) {
+        output += `${row.case}\nSingular: ${row[format].sg.join(', ')}\nPlural: ${row[format].pl.join(', ')}\n\n`;
+      }
+
+      navigator.clipboard.writeText(output)
+        .then(() => showToast(`Copied ${activeTab === 'dev' ? 'Devanagari' : 'Harvard-Kyoto'} forms to clipboard!`))
+        .catch(() => showToast('Failed to copy to clipboard'));
+    }
+
+    function exportCSV() {
+      if (latestData.length === 0) return;
+
+      const activeTab = document.querySelector('.tab-button.active').dataset.tab;
+      const format = activeTab === 'dev' ? 'devanagari' : 'hk';
+      const formatName = activeTab === 'dev' ? 'Dev' : 'HK';
+
+      let csv = `Case,Singular (${formatName}),Plural (${formatName})\n`;
+      for (const row of latestData) {
+        csv += `${row.case},"${row[format].sg.join('; ')}","${row[format].pl.join('; ')}"\n`;
+      }
+
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `prakrit_forms_${formatName.toLowerCase()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+
+      showToast(`${formatName} forms CSV file downloaded`);
+    }
+
+    // Input animations
+    const inputs = document.querySelectorAll('input, select');
+    inputs.forEach(input => {
+      input.addEventListener('focus', () => {
+        const label = input.closest('.form-group').querySelector('label');
+        if (label) {
+          label.style.color = 'var(--primary)';
+        }
+        input.style.borderColor = 'var(--primary)';
+        input.style.boxShadow = '0 0 0 3px rgba(139, 90, 43, 0.1)';
+      });
+
+      input.addEventListener('blur', () => {
+        const label = input.closest('.form-group').querySelector('label');
+        if (label) {
+          label.style.color = 'var(--primary-dark)';
+        }
+        if (!input.value) {
+          input.style.borderColor = '#e5e7eb';
+          input.style.boxShadow = 'none';
+        }
+      });
+    });
+
+    // Gender selection
+    const genderSelect = document.getElementById('gender');
+    genderSelect.addEventListener('change', () => {
+      let borderColor, genderIcon;
+      switch(genderSelect.value) {
+        case 'masculine':
+          borderColor = '#8b5a2b';
+          genderIcon = '♂';
+          break;
+        case 'feminine':
+          borderColor = '#b07d62';
+          genderIcon = '♀';
+          break;
+        case 'neuter':
+          borderColor = '#d4a76a';
+          genderIcon = '⚪';
+          break;
+        default:
+          borderColor = '#e5e7eb';
+          genderIcon = '';
+      }
+
+      genderSelect.style.borderColor = borderColor;
+      genderSelect.style.boxShadow = `0 0 0 3px ${borderColor}20`;
+
+      const selectContainer = genderSelect.parentElement;
+      let existingIcon = selectContainer.querySelector('.gender-icon');
+
+      if (existingIcon) {
+        existingIcon.textContent = genderIcon;
+      } else if (genderIcon) {
+        const icon = document.createElement('span');
+        icon.className = 'gender-icon';
+        icon.textContent = genderIcon;
+        icon.style.position = 'absolute';
+        icon.style.left = '1rem';
+        icon.style.top = '50%';
+        icon.style.transform = 'translateY(-50%)';
+        icon.style.fontSize = '1.2rem';
+        icon.style.pointerEvents = 'none';
+        selectContainer.appendChild(icon);
+
+        genderSelect.style.paddingLeft = '2.5rem';
+      }
+    });
+
+    // Initialize gender select styling
+    window.addEventListener('load', () => {
+      const event = new Event('change');
+      genderSelect.dispatchEvent(event);
+    });
+  </script>
+</body>
+</html>
